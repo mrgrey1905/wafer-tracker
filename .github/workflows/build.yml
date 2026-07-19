@@ -1,7 +1,5 @@
 name: Build Windows installer
 
-# Kích hoạt khi bạn đẩy một tag dạng v1.0.0, v1.1.0, ...
-# hoặc chạy tay từ tab Actions trên GitHub (workflow_dispatch)
 on:
   push:
     tags:
@@ -27,7 +25,7 @@ jobs:
         run: npm install
 
       - name: Build Windows installer (.exe)
-       run: npm run dist -- --publish never
+        run: npm run dist -- --publish never
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
